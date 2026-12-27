@@ -51,6 +51,7 @@ obj-$(CONFIG_MTK_TASK_TURBO) += task_turbo/
 obj-$(CONFIG_INTERCONNECT_MTK_EXTENSION) += mtk-interconnect/
 obj-$(CONFIG_MTK_MMDVFS) += mmdvfs/
 obj-$(CONFIG_MTK_SMI) += smi/
+obj-$(CONFIG_MTK_WIDEVINE_DRM) += widevine_drm/
 obj-$(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON) += mmqos/
 # N6 code for HQ-304286 by wangshuai at 2023/07/03 start
 # N6 code for HQ-304286 by wangshuai at 2023/07/03 end
