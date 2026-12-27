@@ -1,0 +1,28 @@
+config MTK_ECCCI_DRIVER
+	tristate "Enable Evolved CCCI Driver as interface for modem"
+	depends on MTK_CCCI_DEVICES
+	select MTK_NET_CCMNI
+	help
+	  This option enables ECCCI device driver support, if yes,
+	  then modem1 is using eccci driver, if no,
+	  eccci driver is disabled.
+	  The option default disabled.
+
+config MTK_ECCCI_C2K
+	bool "ECCCI driver using CCIF HW to communicate with C2K modem"
+	depends on MTK_ECCCI_DRIVER
+	help
+	  This option enables ECCCI CCIF C2K driver, if yes,
+	  c2k modem is enabled, if no,
+	  c2k modem is disabled,
+	  The option default disabled.
+
+config MTK_ECCCI_C2K_USB
+	tristate "ECCCI USB driver using CCIF HW to communicate with C2K modem"
+	depends on MTK_ECCCI_DRIVER
+	help
+	  This option enables ECCCI CCIF C2K's USB driver, if yes,
+	  c2k modem is enabled, if no,
+	  c2k modem is disabled,
+	  The option default disabled.
+
