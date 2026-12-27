@@ -1,0 +1,37 @@
+config DRM_MEDIATEK_V2
+	bool "Version 2 of DRM Support for Mediatek SoCs"
+	help
+	  Choose this option if you have a phone Mediatek
+	  SoCs. The module will be called mediatek-drm v2
+	  This driver provides kernel mode setting and
+	  buffer management to userspace.
+
+config MTK_DISP_LOGGER
+	bool "Default enable display logger function"
+	help
+	  Display logger would record display-related event
+	  for debug purpose.
+	  If this value is Y, display driver would
+	  initial display loggger during driver probe
+	  stage, but can still manual disable this function
+	  through debugfs or procfs.
+
+config MTK_RECU_FENCE_LOCK
+	bool "enable fence deadlock workarond for img_gpu"
+	help
+	  For IMG GPU, it will attach to display fence
+	  by callback, and it maybe occur deadlock when fence ref is
+	  reduced to zero in fence signal flow because of linux fence
+	  limitation. So the option will control whether display run
+	  workaround flow.
+
+source "drivers/gpu/drm/mediatek/mediatek_v2/mi_disp/Kconfig"
+
+#N6 code for HQ-304268 by zhengjie at 2023/8/23 start
+config MI_ESD_SUPPORT
+	bool "esd flag pin to do esd check"
+	default y
+	help
+	  do esd check with esd flag pin
+#N6 code for HQ-304268 by zhengjie at 2023/8/23 end
+
