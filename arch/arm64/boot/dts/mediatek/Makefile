@@ -13,3 +13,11 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8173-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-krane-sku176.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8516-pumpkin.dtb
+
+# MT6789 sources include files relative to the dts directory. Labels are kept
+# so that board overlays can be applied by the bootloader.
+DTC_INCLUDE += $(srctree)/arch/arm64/boot/dts $(srctree)/$(src)
+DTC_FLAGS_mt6789 := -@
+DTC_FLAGS_emerald := -@
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt6789.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += emerald.dtbo
