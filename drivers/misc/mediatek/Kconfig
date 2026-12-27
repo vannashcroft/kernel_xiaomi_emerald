@@ -85,6 +85,7 @@ source "drivers/misc/mediatek/mtprintk/Kconfig"
 endmenu # Debug
 
 menu "Modem & Connectivity"
+source "drivers/misc/mediatek/btif/Kconfig"
 source "drivers/misc/mediatek/conn_scp/Kconfig"
 endmenu # Modem
 
