@@ -41,6 +41,7 @@ obj-$(CONFIG_EXTCON_MTK_USB) += extcon/
 obj-$(CONFIG_MTK_PERFORMANCE_MODULE) += performance/
 obj-$(CONFIG_MTK_PERF_COMMON) += perf_common/
 obj-$(CONFIG_MTK_HANG_DETECT) += monitor_hang/
+obj-$(CONFIG_MTK_USB_CONFIGFS_RNDIS) += usb_rndis/
 obj-$(CONFIG_MTK_SCHEDULER) += sched/
 obj-$(CONFIG_MTK_SDA) += sda/
 obj-$(CONFIG_MTK_TINYSYS_SCP_SUPPORT) += scp/
