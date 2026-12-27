@@ -42,7 +42,6 @@
 #define MAX_STR_LEN 32
 #define MAX_TEST_ITEMS 10 /* 0P-1P-2P-3P-5P total test items */
 /*N6 code for HQ-305074 by dingying at 2023/09/27 start*/
-#define MAX_SELFTEST_LEN 4096
 /*N6 code for HQ-305074 by dingying at 2023/09/27 end*/
 #define GTP_CAP_TEST 1
 #define GTP_DELTA_TEST 2
@@ -345,6 +344,7 @@ struct goodix_ts_test {
 	/*[0][0][0][0][0]..  0 without test; 1 pass, 2 panel failed; 3 software failed */
 	char test_result[MAX_TEST_ITEMS];
 	char test_info[TS_RAWDATA_RESULT_MAX];
+	unsigned char frame_buf[GOODIX_MAX_FRAMEDATA_LEN];
 };
 
 static int cal_cha_to_cha_res(struct goodix_ts_test *ts_test, int v1, int v2)
@@ -1538,7 +1538,7 @@ static int goodix_cache_rawdata(struct goodix_ts_test *ts_test)
 	int i;
 	int retry;
 	u8 val;
-	unsigned char frame_buf[GOODIX_MAX_FRAMEDATA_LEN];
+	unsigned char *frame_buf = ts_test->frame_buf;
 	struct goodix_ts_core *cd = ts_test->ts;
 	unsigned char *cur_ptr;
 	u32 sen_num = ts_test->test_params.sen_num;
@@ -1574,7 +1574,7 @@ static int goodix_cache_rawdata(struct goodix_ts_test *ts_test)
 		if (cd->bus->ic_type == IC_TYPE_BERLIN_D ||
 		    cd->bus->ic_type == IC_TYPE_NOTTINGHAM) {
 			ret = ts_test_read(ts_test, flag_addr, frame_buf,
-					   sizeof(frame_buf));
+					   sizeof(ts_test->frame_buf));
 			if (ret < 0)
 				return ret;
 			if (checksum_cmp(frame_buf,
@@ -1665,13 +1665,13 @@ static int goodix_cache_self_rawdata(struct goodix_ts_test *ts_test)
 	u32 flag_addr = ts_test->ts->ic_info.misc.frame_data_addr;
 
 	struct goodix_ts_core *cd = ts_test->ts;
-	unsigned char frame_buf[GOODIX_MAX_FRAMEDATA_LEN];
+	unsigned char *frame_buf = ts_test->frame_buf;
 	unsigned char *cur_ptr;
 
 	if (cd->bus->ic_type == IC_TYPE_BERLIN_D ||
 	    cd->bus->ic_type == IC_TYPE_NOTTINGHAM) {
 		ret = ts_test_read(ts_test, flag_addr, frame_buf,
-				   sizeof(frame_buf));
+				   sizeof(ts_test->frame_buf));
 		if (ret < 0)
 			return ret;
 		if (checksum_cmp(frame_buf,
@@ -1707,7 +1707,7 @@ static int goodix_cache_noisedata(struct goodix_ts_test *ts_test)
 	int cnt;
 	int retry;
 	u8 val;
-	unsigned char frame_buf[GOODIX_MAX_FRAMEDATA_LEN];
+	unsigned char *frame_buf = ts_test->frame_buf;
 	unsigned char *cur_ptr;
 	struct goodix_ts_cmd temp_cmd;
 	struct goodix_ts_core *cd = ts_test->ts;
@@ -1753,7 +1753,7 @@ static int goodix_cache_noisedata(struct goodix_ts_test *ts_test)
 		if (cd->bus->ic_type == IC_TYPE_BERLIN_D ||
 		    cd->bus->ic_type == IC_TYPE_NOTTINGHAM) {
 			ret = ts_test_read(ts_test, flag_addr, frame_buf,
-					   sizeof(frame_buf));
+					   sizeof(ts_test->frame_buf));
 			if (ret < 0)
 				return ret;
 			if (checksum_cmp(frame_buf,
@@ -1799,13 +1799,13 @@ static int goodix_cache_self_noisedata(struct goodix_ts_test *ts_test)
 	u32 flag_addr = ts_test->ts->ic_info.misc.frame_data_addr;
 
 	struct goodix_ts_core *cd = ts_test->ts;
-	unsigned char frame_buf[GOODIX_MAX_FRAMEDATA_LEN];
+	unsigned char *frame_buf = ts_test->frame_buf;
 	unsigned char *cur_ptr;
 
 	if (cd->bus->ic_type == IC_TYPE_BERLIN_D ||
 	    cd->bus->ic_type == IC_TYPE_NOTTINGHAM) {
 		ret = ts_test_read(ts_test, flag_addr, frame_buf,
-				   sizeof(frame_buf));
+				   sizeof(ts_test->frame_buf));
 		if (ret < 0)
 			return ret;
 		if (checksum_cmp(frame_buf,
@@ -2996,8 +2996,6 @@ exit_finish:
 /*N6 code for HQ-305074 by dingying at 2023/09/27 start*/
 static int auto_test_result_show(struct seq_file *m, void *v)
 {
-	int ret = 0;
-	char data[MAX_SELFTEST_LEN] = " ";
 	struct goodix_ts_core *cd = m->private;
 	struct ts_rawdata_info *info = NULL;
 
@@ -3010,9 +3008,7 @@ static int auto_test_result_show(struct seq_file *m, void *v)
 	g_seq = m;
 	goodix_do_inspect(cd, info);
 	ts_info("test_result:%s", info->result);
-	ret = snprintf(data, PAGE_SIZE, "resultInfo:%s", info->result);
-	seq_printf(m, data);
-	ts_info("data = %s", data);
+	seq_printf(m, "resultInfo:%s", info->result);
 
 	kfree(info);
 	ts_info("--- OUT");
