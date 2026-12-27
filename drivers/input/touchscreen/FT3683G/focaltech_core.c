@@ -2524,6 +2524,14 @@ static int fts_set_cur_value(int mode, int value)
         fts_update_gesture_state(fts_data, GESTURE_AOD, value != 0 ? true : false);
         return 0;
     }
+    if (mode == Touch_Doubletap_Mode && value >= 0) {
+        FTS_INFO("Mode:Doubletap  double_click = %d", value);
+        /* gesture_support is shared with FOD and AOD, the helper updates it */
+        fts_update_gesture_state(fts_data, GESTURE_DOUBLETAP, value != 0);
+        fts_data->double_click = value != 0;
+        xiaomi_touch_interfaces.touch_mode[mode][GET_CUR_VALUE] = value != 0;
+        return 0;
+    }
 /* N6 code for HQ-310178 by zhangyundan at 2023/08/02 start */
     if (mode == Touch_Fod_Enable && value >=0){
         FTS_INFO("Mode:FOD  fod_status = %d",value);
