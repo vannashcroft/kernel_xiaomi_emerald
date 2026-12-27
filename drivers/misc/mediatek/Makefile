@@ -23,6 +23,7 @@ obj-$(CONFIG_MTK_USB_TYPEC) += typec/
 obj-$(CONFIG_MTPROF) += mtprof/
 obj-$(CONFIG_MTK_IRQ_MONITOR) += mtprof/
 obj-$(CONFIG_MTK_CMDQ_MBOX_EXT) += cmdq/
+obj-$(CONFIG_MTK_MDP) += mdp/
 obj-$(CONFIG_MTK_VDEC_FMT) += vdec_fmt/
 obj-$(CONFIG_MTK_DVFSRC_HELPER) += dvfsrc/
 obj-$(CONFIG_MTK_DCM_COMMON) += dcm/
