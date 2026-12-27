@@ -3025,6 +3025,16 @@ static int goodix_set_cur_value(int gtp_mode, int gtp_value)
 	}
 	/*N6 code for HQ-337468 by zhangzhijian5 at 2023/10/28 end*/
 
+	if (gtp_mode == Touch_Doubletap_Mode && gtp_value >= 0) {
+		if (gtp_value)
+			goodix_core_data->gesture_type |= GESTURE_DOUBLE_TAP;
+		else
+			goodix_core_data->gesture_type &= ~GESTURE_DOUBLE_TAP;
+		xiaomi_touch_interfaces.touch_mode[gtp_mode][GET_CUR_VALUE] =
+			!!gtp_value;
+		return 0;
+	}
+
 	/*N6 code for HQ-305061 by zhangzhijian5 at 2023/10/30 start*/
 	if (gtp_mode >= Touch_Mode_NUM) {
 		ts_err("gtp mode is error:%d", gtp_mode);
