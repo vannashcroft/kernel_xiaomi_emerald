@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 export MTK_PLATFORM := $(subst ",,$(CONFIG_MTK_PLATFORM))
 obj-$(CONFIG_MMPROFILE) += mmp/
+obj-$(CONFIG_MTK_AEE_FEATURE) += aee/
 obj-$(CONFIG_MTK_DRAM_LOG_STORE) += log_store/
 obj-$(CONFIG_MTK_PRINTK) += mtprintk/
 # N6 code for HQ-304286 by wangshuai at 2023/07/03 start
