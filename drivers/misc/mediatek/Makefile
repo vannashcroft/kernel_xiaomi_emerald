@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 export MTK_PLATFORM := $(subst ",,$(CONFIG_MTK_PLATFORM))
+obj-$(CONFIG_MTK_PRINTK) += mtprintk/
 # N6 code for HQ-304286 by wangshuai at 2023/07/03 start
 # N6 code for HQ-304286 by wangshuai at 2023/07/03 end
 # BSP.AUDIO - 2023.07.13 - modify to bring up UltraSound Sensor start
