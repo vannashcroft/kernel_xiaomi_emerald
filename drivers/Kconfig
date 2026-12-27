@@ -236,4 +236,5 @@ source "drivers/counter/Kconfig"
 
 source "drivers/most/Kconfig"
 
+source "drivers/switch/Kconfig"
 endmenu
