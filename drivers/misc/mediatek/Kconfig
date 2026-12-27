@@ -12,6 +12,7 @@ source "drivers/misc/mediatek/dvfsrc/Kconfig"
 source "drivers/misc/mediatek/dcm/Kconfig"
 source "drivers/misc/mediatek/qos/Kconfig"
 source "drivers/misc/mediatek/lpm/Kconfig"
+source "drivers/misc/mediatek/ssc/Kconfig"
 source "drivers/misc/mediatek/cpufreq_lite/Kconfig"
 endmenu # Power
 
