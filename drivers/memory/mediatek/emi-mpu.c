@@ -86,7 +86,8 @@ static irqreturn_t emimpu_violation_irq(int irq, void *dev_id)
 	ssize_t msg_len;
 	int n, nr_vio;
 	bool violation;
-	char md_str[MTK_EMI_MAX_CMD_LEN + 10] = {'\0'};
+	/* only used by this handler, too large for the IRQ stack */
+	static char md_str[MTK_EMI_MAX_CMD_LEN + 10];
 
 	if (mpu->in_msg_dump)
 		goto ignore_violation;

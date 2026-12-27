@@ -145,7 +145,8 @@ static irqreturn_t emimpu_violation_irq(int irq, void *dev_id)
 	bool violation, miu_violation;
 	irqreturn_t irqret;
 	const unsigned int hp_mask = 0x600000;
-	char md_str[MTK_EMI_MAX_CMD_LEN + 13] = {'\0'};
+	/* only used by this handler, too large for the IRQ stack */
+	static char md_str[MTK_EMI_MAX_CMD_LEN + 13];
 
 	nr_vio = 0;
 	msg_len = 0;
