@@ -7,6 +7,7 @@
 #include <drm/drm_panel.h>
 #include <drm/drm_modes.h>
 #include <linux/delay.h>
+#include <linux/slab.h>
 #include <drm/drm_connector.h>
 #include <drm/drm_device.h>
 #include <linux/gpio/consumer.h>
@@ -303,7 +304,7 @@ int panel_ddic_send_cmd(struct LCM_setting_table *table,
 {
 	int i = 0, j = 0, k = 0;
 	int ret = 0;
-	unsigned char temp[25][255] = {0};
+	unsigned char (*temp)[255];
 	unsigned char cmd = {0};
 
 /* N6 code for HQ-331483 by zhengjie at 2023/09/29 start */
@@ -325,8 +326,11 @@ int panel_ddic_send_cmd(struct LCM_setting_table *table,
 		return ret;
 	}
 
+	temp = kcalloc(count, sizeof(*temp), GFP_KERNEL);
+	if (!temp)
+		return -ENOMEM;
+
 	for (i = 0;i < count; i++) {
-		memset(temp[i], 0, sizeof(temp[i]));
 		/* LCM_setting_table format: {cmd, count, {para_list[]}} */
 		cmd = (u8)table[i].cmd;
 		temp[i][0] = cmd;
@@ -348,6 +352,7 @@ int panel_ddic_send_cmd(struct LCM_setting_table *table,
 	if (ret != 0) {
 		pr_err("%s: failed to send ddic cmd\n", __func__);
 	}
+	kfree(temp);
 	return ret;
 }
 /* N6 code for HQ-309997 by zhangyundan at 2023/08/03 end */
