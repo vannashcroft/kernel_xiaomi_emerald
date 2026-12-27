@@ -64,6 +64,7 @@ obj-$(CONFIG_MTK_SMI) += smi/
 obj-$(CONFIG_MTK_USB_BOOST) += usb_boost/
 obj-$(CONFIG_MTK_USB_META) += usb_meta/
 obj-$(CONFIG_USB_MTK_HDRC) += usb20/
+obj-$(CONFIG_MTK_GATE_IC) += gate_ic/
 obj-$(CONFIG_MTK_WIDEVINE_DRM) += widevine_drm/
 obj-$(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON) += mmqos/
 # N6 code for HQ-304286 by wangshuai at 2023/07/03 start
