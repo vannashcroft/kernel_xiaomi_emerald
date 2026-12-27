@@ -6,6 +6,7 @@ obj-$(CONFIG_MTK_QOS_FRAMEWORK) += qos/
 obj-$(CONFIG_MTK_TINYSYS_SSPM_SUPPORT) += sspm/
 obj-$(CONFIG_MTK_TINYSYS_SCMI) += tinysys_scmi/
 obj-$(CONFIG_MTK_TINYSYS_MCUPM_SUPPORT) += mcupm/
+obj-$(CONFIG_MTK_SUBPMIC_MISC) += subpmic/
 obj-$(CONFIG_MMPROFILE) += mmp/
 obj-$(CONFIG_MTK_CMDQ_MBOX_EXT) += cmdq/
 obj-$(CONFIG_MTK_DVFSRC_HELPER) += dvfsrc/
