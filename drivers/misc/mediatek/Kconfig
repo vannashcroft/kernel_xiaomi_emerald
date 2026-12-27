@@ -7,6 +7,7 @@ menu "Power, PMIC, Battery & Low Power"
 endmenu # Power
 
 menu "MultiMedia, Display, Camera"
+source "drivers/misc/mediatek/mmp/Kconfig"
 endmenu # MultiMedia, Display, Camera
 
 menu "Security"
