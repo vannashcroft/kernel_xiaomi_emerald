@@ -4,6 +4,7 @@ menu "Storage"
 endmenu # Storage
 
 menu "Power, PMIC, Battery & Low Power"
+source "drivers/misc/mediatek/mcupm/Kconfig"
 endmenu # Power
 
 menu "MultiMedia, Display, Camera"
