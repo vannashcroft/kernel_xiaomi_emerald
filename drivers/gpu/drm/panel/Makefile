@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/mt-plat
+
 obj-$(CONFIG_DRM_PANEL_ARM_VERSATILE) += panel-arm-versatile.o
 obj-$(CONFIG_DRM_PANEL_ASUS_Z00T_TM5P5_NT35596) += panel-asus-z00t-tm5p5-n35596.o
 obj-$(CONFIG_DRM_PANEL_BOE_HIMAX8279D) += panel-boe-himax8279d.o
@@ -53,3 +55,39 @@ obj-$(CONFIG_DRM_PANEL_TPO_TPG110) += panel-tpo-tpg110.o
 obj-$(CONFIG_DRM_PANEL_TRULY_NT35597_WQXGA) += panel-truly-nt35597.o
 obj-$(CONFIG_DRM_PANEL_VISIONOX_RM69299) += panel-visionox-rm69299.o
 obj-$(CONFIG_DRM_PANEL_XINPENG_XPP055C272) += panel-xinpeng-xpp055c272.o
+ifneq ($(wildcard $(srctree)/$(src)/k6895v1_64_95t_alpha),)
+endif
+# N6 code for HQ-301708 by zhengjie at 2023/7/5 start
+obj-$(CONFIG_DRM_PANEL_N6_42_0D_0A_DSC_VDO) += panel-n6-42-0d-0a-dsc-vdo.o
+# N6 code for HQ-301708 by zhengjie at 2023/7/5 end
+# N6 code for HQ-305068 by zhengjie at 2023/9/19 start
+# N6 code for HQ-339295 by zhengjie at 2023/10/20 start
+obj-$(CONFIG_DRM_PANEL_N6_41_02_0B_DSC_VDO) += panel-n6-41-02-0b-dsc-vdo.o
+# N6 code for HQ-339295 by zhengjie at 2023/10/20 end
+# N6 code for HQ-305068 by zhengjie at 2023/9/19 end
+
+mediatek-drm-gateic-y := mtk_drm_panel_i2c.o \
+		  mtk_drm_gateic_rt4801h.o \
+		  mtk_drm_gateic_rt4831a.o \
+		  mtk_drm_gateic.o
+
+mediatek-drm-panel-drv-y :=  \
+		  mtk_round_corner/mtk_drm_rc.o \
+		  mtk_drm_panel_helper.o \
+		  mtk_drm_panel_helper_dbi.o \
+		  mtk_drm_panel_helper_dpi.o \
+		  mtk_drm_panel_helper_dsi.o \
+		  mtk_drm_panel_drv_dbi.o \
+		  mtk_drm_panel_drv_dpi.o \
+		  mtk_drm_panel_drv_dsi.o \
+		  mtk_drm_panel_drv.o
+
+obj-$(CONFIG_DRM_MEDIATEK_PANEL) += mediatek-drm-gateic.o
+obj-$(CONFIG_DRM_MEDIATEK_PANEL) += mediatek-drm-panel-drv.o
+
+ccflags-$(CONFIG_DRM_MEDIATEK_PANEL) += -I$(srctree)/drivers/leds/
+# N6 code for HQ-323818 by zhangyundan at 2023/09/02 start
+ifeq ($(KERNEL_FACTORY_BUILD),1)
+KBUILD_CFLAGS += -DKERNEL_FACTORY_BUILD=1
+endif
+# N6 code for HQ-323818 by zhangyundan at 2023/09/02 end
