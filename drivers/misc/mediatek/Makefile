@@ -58,6 +58,7 @@ obj-$(CONFIG_MTK_MKP) += mkp/
 obj-$(CONFIG_EXTCON_MTK_USB) += extcon/
 obj-$(CONFIG_MTK_PERFORMANCE_MODULE) += performance/
 obj-$(CONFIG_MTK_PERF_COMMON) += perf_common/
+obj-$(CONFIG_MTK_AUDIO_IPI) += audio_ipi/
 obj-$(CONFIG_MTK_HANG_DETECT) += monitor_hang/
 obj-$(CONFIG_MTK_USB_CONFIGFS_RNDIS) += usb_rndis/
 obj-$(CONFIG_MTK_SCHEDULER) += sched/
