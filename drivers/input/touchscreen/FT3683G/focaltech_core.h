@@ -248,6 +248,7 @@ struct fts_ts_data {
     struct ftxxxx_proc proc;
     struct ftxxxx_proc proc_ta;
     spinlock_t irq_lock;
+    spinlock_t gesture_lock;    /* protects gesture_status and gesture_cmd */
     struct mutex report_mutex;
     struct mutex bus_lock;
     unsigned long intr_jiffies;

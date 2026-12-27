@@ -2483,10 +2483,11 @@ static int fts_fod_test_store(int value)
 /* N6 code for HQ-304097 by zhangyundan at 2023/7/26 start */
 void fts_update_gesture_state(struct fts_ts_data *ts_data, int bit, bool enable)
 {
+    unsigned long flags;
     u8 cmd_shift = 0;
     if (bit == GESTURE_AOD)
         cmd_shift = FTS_GESTURE_AOD;
-    mutex_lock(&ts_data->input_dev->mutex);
+    spin_lock_irqsave(&ts_data->gesture_lock, flags);
     if (enable) {
         ts_data->gesture_status |= 1 << bit;
         ts_data->gesture_cmd |= 1 << cmd_shift;
@@ -2499,12 +2500,12 @@ void fts_update_gesture_state(struct fts_ts_data *ts_data, int bit, bool enable)
         ts_data->gesture_cmd_delay = true;
         FTS_INFO("delay gesture state:0x%02X, delay write cmd:0x%02X",
             ts_data->gesture_status, ts_data->gesture_cmd);
-        mutex_unlock(&ts_data->input_dev->mutex);
+        spin_unlock_irqrestore(&ts_data->gesture_lock, flags);
     } else {
         FTS_INFO("AOD: %d", ts_data->gesture_status>>1 & 0x01);
         FTS_INFO("gesture state:0x%02X, write cmd:0x%02X", ts_data->gesture_status, ts_data->gesture_cmd);
         ts_data->gesture_support = ts_data->gesture_status != 0 ? ENABLE : DISABLE;
-        mutex_unlock(&ts_data->input_dev->mutex);
+        spin_unlock_irqrestore(&ts_data->gesture_lock, flags);
     }
 }
 static int fts_set_cur_value(int mode, int value)
@@ -2629,6 +2630,7 @@ int fts_ts_probe_entry(struct fts_ts_data *ts_data)
 
     fts_data = ts_data;
     spin_lock_init(&ts_data->irq_lock);
+    spin_lock_init(&ts_data->gesture_lock);
     mutex_init(&ts_data->report_mutex);
     mutex_init(&ts_data->bus_lock);
     init_waitqueue_head(&ts_data->ts_waitqueue);
