@@ -51,4 +51,5 @@ config MTK_MMSYS
 	  Say yes here to add support for the MediaTek Multimedia
 	  Subsystem (MMSYS).
 
+source "drivers/soc/mediatek/devapc/Kconfig"
 endmenu
