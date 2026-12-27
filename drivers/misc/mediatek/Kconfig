@@ -17,6 +17,7 @@ menu "Security"
 endmenu # Security
 
 menu "Tinysys"
+source "drivers/misc/mediatek/tinysys_scmi/Kconfig"
 endmenu # Tinysys
 
 menu "Debug, log, trace"
