@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
 menu "Storage"
+source "drivers/misc/mediatek/pidmap/Kconfig"
 endmenu # Storage
 
 menu "Power, PMIC, Battery & Low Power"
