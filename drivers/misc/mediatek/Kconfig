@@ -8,6 +8,7 @@ endmenu # Power
 
 menu "MultiMedia, Display, Camera"
 source "drivers/misc/mediatek/cmdq/Kconfig"
+source "drivers/misc/mediatek/mtk-interconnect/Kconfig"
 source "drivers/misc/mediatek/mmp/Kconfig"
 endmenu # MultiMedia, Display, Camera
 
