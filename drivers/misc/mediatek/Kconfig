@@ -93,6 +93,7 @@ source "drivers/misc/mediatek/pwm/Kconfig"
 endmenu # Other Peripheral
 
 menu "Performance"
+source "drivers/misc/mediatek/sched/Kconfig"
 endmenu # Performance
 
 menu "Config File"
