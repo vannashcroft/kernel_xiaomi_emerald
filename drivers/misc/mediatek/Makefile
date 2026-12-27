@@ -11,6 +11,7 @@ obj-$(CONFIG_MTK_TINYSYS_SCMI) += tinysys_scmi/
 obj-$(CONFIG_MTK_TINYSYS_MCUPM_SUPPORT) += mcupm/
 obj-$(CONFIG_MTK_SUBPMIC_MISC) += subpmic/
 obj-$(CONFIG_MMPROFILE) += mmp/
+obj-$(CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM) += trusted_mem/
 obj-$(CONFIG_MTK_ENABLE_GENIEZONE) += geniezone/
 obj-${CONFIG_MTK_ATF_LOGGER} += atf/
 obj-$(CONFIG_MTPROF) += mtprof/
