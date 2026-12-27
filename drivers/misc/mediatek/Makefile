@@ -6,6 +6,7 @@ obj-$(CONFIG_MTK_AEE_FEATURE) += aee/
 obj-$(CONFIG_MTK_HANG_DETECT) += monitor_hang/
 obj-$(CONFIG_MTK_DRAM_LOG_STORE) += log_store/
 obj-$(CONFIG_MTK_PRINTK) += mtprintk/
+obj-$(CONFIG_MTK_SMI) += smi/
 # N6 code for HQ-304286 by wangshuai at 2023/07/03 start
 # N6 code for HQ-304286 by wangshuai at 2023/07/03 end
 # BSP.AUDIO - 2023.07.13 - modify to bring up UltraSound Sensor start
