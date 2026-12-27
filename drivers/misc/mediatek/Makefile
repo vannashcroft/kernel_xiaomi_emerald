@@ -13,6 +13,7 @@ obj-${CONFIG_MTK_ATF_LOGGER} += atf/
 obj-$(CONFIG_MTK_CMDQ_MBOX_EXT) += cmdq/
 obj-$(CONFIG_MTK_DVFSRC_HELPER) += dvfsrc/
 obj-$(CONFIG_MTK_DCM_COMMON) += dcm/
+obj-$(CONFIG_MMSTAT_TRACER) += mmstat/
 obj-$(CONFIG_MTK_LOW_POWER_MODULE) += lpm/
 obj-$(CONFIG_MTK_SSC_MODULE) += ssc/
 obj-$(CONFIG_MTK_SWPM_MODULE) += swpm/
