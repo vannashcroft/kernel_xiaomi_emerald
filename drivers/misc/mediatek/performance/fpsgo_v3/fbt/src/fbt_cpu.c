@@ -1212,7 +1212,8 @@ static int fbt_get_dep_list(struct render_info *thr)
 	int pid;
 	int count = 0;
 	int ret_size;
-	struct fpsgo_loading dep_new[MAX_DEP_NUM],
+	/* protected by fbt_mlock, too large for the stack */
+	static struct fpsgo_loading dep_new[MAX_DEP_NUM],
 		dep_only_old[MAX_DEP_NUM], dep_old_need_reset[MAX_DEP_NUM];
 	int i;
 	int temp_size_only_old = 0, temp_size_old_need_reset = 0;
@@ -1301,7 +1302,8 @@ static void fbt_clear_dep_list(struct fpsgo_loading *pdep)
 static void fbt_clear_min_cap(struct render_info *thr)
 {
 	int i;
-	struct fpsgo_loading dep_need_set[MAX_DEP_NUM];
+	/* protected by fbt_mlock, too large for the stack */
+	static struct fpsgo_loading dep_need_set[MAX_DEP_NUM];
 	int temp_size_need_set = 0;
 
 	if (!thr || !thr->dep_arr)
@@ -1401,7 +1403,8 @@ static void fbt_set_min_cap_locked(struct render_info *thr, int min_cap,
 	int bhr_local;
 	int cluster = 0;
 	int max_cap = 100;
-	struct fpsgo_loading dep_need_set[MAX_DEP_NUM];
+	/* protected by fbt_mlock, too large for the stack */
+	static struct fpsgo_loading dep_need_set[MAX_DEP_NUM];
 	int temp_size_need_set = 0;
 
 
@@ -2618,7 +2621,8 @@ static void fbt_set_limit(int cur_pid, unsigned int blc_wt,
 	int final_blc_pid = pid;
 	unsigned long long final_blc_buffer_id = buffer_id;
 	int final_blc_dep_num = dep_num;
-	struct fpsgo_loading final_blc_dep[MAX_DEP_NUM];
+	/* protected by fbt_mlock, too large for the stack */
+	static struct fpsgo_loading final_blc_dep[MAX_DEP_NUM];
 
 	if (!(blc_wt > max_blc ||
 		(pid == max_blc_pid && buffer_id == max_blc_buffer_id))) {
@@ -2642,7 +2646,7 @@ static void fbt_set_limit(int cur_pid, unsigned int blc_wt,
 		int temp_blc_pid = 0;
 		unsigned long long temp_blc_buffer_id = 0;
 		int temp_blc_dep_num = 0;
-		struct fpsgo_loading temp_blc_dep[MAX_DEP_NUM];
+		static struct fpsgo_loading temp_blc_dep[MAX_DEP_NUM];
 
 		fbt_find_ex_max_blc(pid, buffer_id, &temp_blc,
 				&temp_blc_pid, &temp_blc_buffer_id,
