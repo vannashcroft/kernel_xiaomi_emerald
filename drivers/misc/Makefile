@@ -61,3 +61,4 @@ obj-$(CONFIG_TMS_DEVICE)	+= tmsdrv/
 obj-$(CONFIG_UID_SYS_STATS)	+= uid_sys_stats.o
 obj-y				+= mediatek/
 obj-$(CONFIG_MI_MEMORY_SYSFS)	+= mi-memory/
+obj-y				+= hqsysfs/
