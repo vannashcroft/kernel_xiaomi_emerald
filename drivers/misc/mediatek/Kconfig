@@ -88,6 +88,7 @@ menu "Modem & Connectivity"
 endmenu # Modem
 
 menu "Other Peripherals"
+source "drivers/misc/mediatek/typec/Kconfig"
 source "drivers/misc/mediatek/extcon/Kconfig"
 source "drivers/misc/mediatek/usb_rndis/Kconfig"
 source "drivers/misc/mediatek/usb_boost/Kconfig"
