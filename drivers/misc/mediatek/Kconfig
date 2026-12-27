@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: GPL-2.0
+
+menu "Storage"
+endmenu # Storage
+
+menu "Power, PMIC, Battery & Low Power"
+endmenu # Power
+
+menu "MultiMedia, Display, Camera"
+endmenu # MultiMedia, Display, Camera
+
+menu "Security"
+endmenu # Security
+
+menu "Tinysys"
+endmenu # Tinysys
+
+menu "Debug, log, trace"
+
+config MTK_MET
+	tristate "MET FEATURE ENABLE"
+	help
+	  This selects the MET profile function for MET device.
+	  If you want MET feature, say m here.
+	  This is needed if support for MET devices is required.
+	  If unsure, say N.
+
+config MTK_MET_DEBUG
+	bool "MET DEBUG"
+	depends on MTK_MET
+	help
+	  To prevent abi violation, we introduce MET DEBUG config
+	  for those MET features enabled only in eng/userdebug build.
+	  Say Y in eng/userdebug build.
+	  If unsure, say N.
+
+config MTK_VM_DEBUG
+	bool "MTK_VM"
+	help
+	  This is used for debugging kernel memory management related
+	  seldom issues.
+	  Say Y here if you need debug kernel memory management.
+	  If unsure, say N
+
+endmenu # Debug
+
+menu "Modem & Connectivity"
+endmenu # Modem
+
+menu "Other Peripherals"
+# BSP.AUDIO - 2023.07.13 - modify to bring up UltraSound Sensor start
+# BSP.AUDIO - 2023.07.13 - modify to bring up UltraSound Sensor end
+# N6 code for HQ-304286 by wangshuai at 2023/07/03 start
+# N6 code for HQ-304286 by wangshuai at 2023/07/03 end
+endmenu # Other Peripheral
+
+menu "Performance"
+endmenu # Performance
+
+menu "Config File"
+endmenu # Config
+
+menu "Misc configs"
+config FPGA_EARLY_PORTING
+	bool "MTK FPGA EARLY PORTING"
+	help
+	  Used for FPGA early porting to separate code segments between FPGA
+	  platform and non-FPGA platform.
+	  Say Y here if you are doing FPGA early porting.
+	  If unsure, say N
+endmenu # Misc
