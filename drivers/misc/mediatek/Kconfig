@@ -31,6 +31,7 @@ source "drivers/misc/mediatek/mmp/Kconfig"
 endmenu # MultiMedia, Display, Camera
 
 menu "Security"
+source "drivers/misc/mediatek/geniezone/Kconfig"
 endmenu # Security
 
 menu "Tinysys"
